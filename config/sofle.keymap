@@ -20,6 +20,8 @@
 
 &caps_word { continue-list = <UNDERSCORE BACKSPACE DELETE MINUS NUMBER_1 NUMBER_2 NUMBER_3 NUMBER_4 NUMBER_5 NUMBER_6 NUMBER_7 NUMBER_8 NUMBER_9 NUMBER_0>; };
 
+&lt { flavor = "hold-preferred"; };
+
 / {
     // Activate ADJUST layer by pressing raise and lower
 
@@ -45,6 +47,32 @@
 
             #binding-cells = <0>;
             mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        hml: home_row_mod_left {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <280>;
+            flavor = "balanced";
+            require-prior-idle-ms = <150>;
+            quick-tap-ms = <175>;
+            hold-trigger-key-positions = <44 30 18 6 7 19 31 45 55 56 57 58 59 46 47 48 49 35 34 33 32 20 21 22 23 11 10 9 8 43>;
+            hold-trigger-on-release;
+        };
+
+        hmr: home_row_mod_right {
+            compatible = "zmk,behavior-hold-tap";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <280>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
+            hold-trigger-on-release;
+            hold-trigger-key-positions = <0 1 2 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 42 50 51 52 53 54>;
         };
     };
 
@@ -76,11 +104,11 @@
             //               | GUI | ALT  | CTRL | LOWER|  ENTER |  | SPACE | RAISE| CTRL  | ALT   | GUI  |
 
             bindings = <
-&none      &none           &none        &none           &none                        &none                                     &none       &none                         &none            &none                &none               &none
-&kp GRAVE  &kp Q           &kp W        &kp E           &kp R                        &kp T                                     &kp Y       &kp U                         &kp I            &kp O                &kp P               &kp BACKSLASH
-&kp TAB    &mt LEFT_GUI A  &mt LCTRL S  &mt LEFT_ALT D  &MT_SHIFT_KEYS LEFT_SHIFT F  &kp G                                     &kp H       &MT_SHIFT_KEYS RIGHT_SHIFT J  &mt RIGHT_ALT K  &mt RIGHT_CONTROL L  &mt RIGHT_GUI SEMI  &kp SINGLE_QUOTE
-&mo 3      &kp Z           &kp X        &kp C           &kp V                        &kp B          &kp C_MUTE    &none        &kp N       &kp M                         &kp COMMA        &kp DOT              &kp FSLH            &caps_word
-                           &none        &none           &kp GLOBE                    &lt LOWER ESC  &kp RET       &lt 2 SPACE  &MM_BS_DEL  &kp GLOBE                     &none            &none
+&none      &none            &none         &none            &none              &none                                     &none       &none               &none             &none                 &none                &none
+&kp GRAVE  &kp Q            &kp W         &kp E            &kp R              &kp T                                     &kp Y       &kp U               &kp I             &kp O                 &kp P                &kp BACKSLASH
+&kp TAB    &hml LEFT_GUI A  &hml LCTRL S  &hml LEFT_ALT D  &hml LEFT_SHIFT F  &kp G                                     &kp H       &hmr RIGHT_SHIFT J  &hmr RIGHT_ALT K  &hmr RIGHT_CONTROL L  &hmr RIGHT_GUI SEMI  &kp SINGLE_QUOTE
+&mo 3      &kp Z            &kp X         &kp C            &kp V              &kp B          &kp C_MUTE    &none        &kp N       &kp M               &kp COMMA         &kp DOT               &kp FSLH             &caps_word
+                            &none         &none            &kp GLOBE          &lt LOWER ESC  &kp RET       &lt 2 SPACE  &MM_BS_DEL  &kp GLOBE           &none             &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
